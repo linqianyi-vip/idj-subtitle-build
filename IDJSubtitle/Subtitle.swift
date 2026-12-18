@@ -93,7 +93,10 @@ enum Parser {
         func t(_ s: String) -> Double {
             let p = s.trimmingCharacters(in: .whitespaces).split(separator: ":")
             guard p.count == 3 else { return 0 }
-            return (Double(p[0]) ?? 0) * 3600 + (Double(p[1]) ?? 0) * 60 + (Double(p[2]) ?? 0)
+            let h: Double = Double(p[0]) ?? 0
+            let m: Double = Double(p[1]) ?? 0
+            let sec: Double = Double(p[2]) ?? 0
+            return h * 3600 + m * 60 + sec
         }
         var inEvents = false
         for rawLine in text.split(separator: "\n") {
