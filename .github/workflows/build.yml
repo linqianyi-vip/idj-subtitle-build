@@ -12,7 +12,7 @@ jobs:
           find build -name IDJSubtitle.framework -type d
           mkdir -p out
           find build -path "*Release-iphoneos/IDJSubtitle.framework*" | head -20
-          cp -R "$(find build -path '*Release-iphoneos/IDJSubtitle.framework' -type d | head -1)" out/
+          cp -R build/Build/Products/Release-iphoneos/IDJSubtitle.framework out/
           ls -laR out | head -40
           cd out && zip -r ../IDJSubtitle.zip IDJSubtitle.framework && cd ..
       - uses: actions/upload-artifact@v4
